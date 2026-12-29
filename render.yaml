@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: codebase-archaeologist-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: ARCHAEOLOGIST_ALLOWED_ORIGINS
+        value: https://YOUR-VERCEL-APP.vercel.app
+      - key: ARCHAEOLOGIST_FIXTURES_DIR
+        value: /fixtures
+      - key: ARCHAEOLOGIST_DATA_DIR
+        value: /app/data

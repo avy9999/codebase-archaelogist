@@ -1,0 +1,24 @@
+{
+  "python_files": 17,
+  "total_files": 19,
+  "expected_classes": [
+    "Settings",
+    "BaseModel",
+    "User",
+    "Order",
+    "AuthError",
+    "OrderReceipt",
+    "OrderService"
+  ],
+  "expected_entry_points": ["app/main.py"],
+  "expected_isolated_files": ["app/utils/standalone.py", "app/utils/broken_syntax.py"],
+  "expected_circular_groups": [["app/services/auth.py", "app/services/billing.py"]],
+  "expected_unresolved_imports": [
+    {
+      "source_file": "app/services/billing.py",
+      "module": "app.services.legacy_tax"
+    }
+  ],
+  "expected_parse_error_files": ["app/utils/broken_syntax.py"],
+  "expected_external_packages": ["fastapi", "pydantic"]
+}
