@@ -30,10 +30,20 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=ALLOWED_ORIGINS,
-        allow_credentials=True,
+        allow_credentials="*" not in ALLOWED_ORIGINS,
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.get("/", tags=["meta"])
+    def root() -> dict[str, str]:
+        return {
+            "service": "codebase-archaeologist-api",
+            "status": "ok",
+            "health": "/api/health",
+            "docs": "/docs",
+        }
+
     app.include_router(router)
     return app
 

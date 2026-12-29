@@ -27,12 +27,12 @@ RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("ARCHAEOLOGIST_RATE_LIMIT_WINDOW", "60
 
 # CORS origins
 ALLOWED_ORIGINS = [
-    origin.strip()
+    origin.strip().rstrip("/")
     for origin in os.getenv(
         "ARCHAEOLOGIST_ALLOWED_ORIGINS",
         "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000",
     ).split(",")
-    if origin.strip()
+    if origin.strip().rstrip("/")
 ]
 
 # Ignored directory and file patterns
